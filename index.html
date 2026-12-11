@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Artheum</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="shortcut icon" href="Assets/artheum.png" type="image/x-icon">
+</head>
+<body>
+    <header class="header">
+        <nav class="navigation" aria-label="Main navigation">
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#featured">Featured</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#collection">Collection</a></li>
+                <li><a href="#about">Visit</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="featured" class="carousel-section" aria-label="Featured artwork">
+            <h1 class="carousel-title">The Artheum</h1>
+            <div class="carousel">
+                <img class="card" src="Assets/vangogh.jpg" alt="Vincent van Gogh artwork">
+                <img class="card" src="Assets/starry.jpg" alt="The Starry Night">
+                <img class="card" src="Assets/scream.jpg" alt="The Scream">
+                <img class="card" src="Assets/monalisa.jpg" alt="Mona Lisa">
+                <img class="card" src="Assets/flower.jpg" alt="Flower artwork">
+                <img class="card" src="Assets/vangogh.jpg" alt="" aria-hidden="true">
+                <img class="card" src="Assets/starry.jpg" alt="" aria-hidden="true">
+                <img class="card" src="Assets/scream.jpg" alt="" aria-hidden="true">
+                <img class="card" src="Assets/monalisa.jpg" alt="" aria-hidden="true">
+                <img class="card" src="Assets/flower.jpg" alt="" aria-hidden="true">
+            </div>
+        </section>
+
+        <section id="movements" class="collection-artists" aria-label="Paintings by art movement">
+            <article class="artwork-category">
+                <h2 class="artwork-category-title">
+                    <span>Post-Impressionism</span>
+                </h2>
+                <img class="artwork-category-image" src="Assets/starry.jpg" alt="The Starry Night by Vincent van Gogh">
+                <ul class="artwork-details">
+                    <li class="artwork-title">
+                        <span>The Starry Night</span>
+                        <span class="artwork-year">1889</span>
+                    </li>
+                    <li>Vincent van Gogh</li>
+                </ul>
+            </article>
+            <article class="artwork-category">
+                <h2 class="artwork-category-title">
+                    <span>Expressionism</span>
+                </h2>
+                <img class="artwork-category-image" src="Assets/scream.jpg" alt="The Scream by Edvard Munch">
+                <ul class="artwork-details">
+                    <li class="artwork-title">
+                        <span>The Scream</span>
+                        <span class="artwork-year">1893</span>
+                    </li>
+                    <li>Edvard Munch</li>
+                </ul>
+            </article>
+            <article class="artwork-category">
+                <h2 class="artwork-category-title">
+                    <span>Renaissance</span>
+                </h2>
+                <img class="artwork-category-image" src="Assets/venus.jpg" alt="The Birth of Venus by Sandro Botticelli">
+                <ul class="artwork-details">
+                    <li class="artwork-title">
+                        <span>The Birth of Venus</span>
+                        <span class="artwork-year">1483 - 1486</span>
+                    </li>
+                    <li>Sandro Botticelli</li>
+                </ul>
+            </article>
+        </section>
+
+        <section id="about" class="About" aria-labelledby="about-title">
+            <div class="About-content">
+                <h2 id="about-title" class="About-title">Welcome To<br>The Artheum<br>Virtual Museum</h2>
+                <p class="About-description">
+                    The Artheum is a virtual museum that showcases a curated collection of artworks from various art movements and periods. Our mission is to provide an accessible platform for art enthusiasts to explore and appreciate the beauty and history of art.
+                </p>
+            </div>
+            <div class="About-media">
+                <img src="Assets/about-museum.jpg" alt="Classical paintings and marble sculpture inside a museum gallery">
+            </div>
+        </section>
+
+        <section id="collection" class="collection-section" aria-labelledby="collection-title">
+            <div class="collection">
+                <div class="collection-header">
+                    <h2 id="collection-title" class="collection-heading">Collection</h2>
+                    <button type="button" class="collection-view-all" id="open-gallery-btn">
+                        <span>View All Collection</span>
+                        <span class="collection-arrow" aria-hidden="true">&#8594;</span>
+                    </button>
+                </div>
+
+                <p class="collection-intro">
+                    Explore our diverse collection of artworks, ranging from iconic masterpieces to contemporary creations. Each piece tells a unique story and reflects the artistic vision of its creator.
+                </p>
+
+                <div class="collection-grid">
+                    <figure class="collection-item" data-index="0" tabindex="0" role="button" aria-label="View The Starry Night by Vincent van Gogh">
+                        <div class="collection-media">
+                            <img src="Assets/starry.jpg" alt="The Starry Night by Vincent van Gogh" loading="lazy">
+                        </div>
+                        <figcaption class="collection-meta">
+                            <h3 class="collection-title">The Starry Night</h3>
+                            <p class="collection-subtitle">Vincent van Gogh &middot; 1889</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="collection-item" data-index="1" tabindex="0" role="button" aria-label="View The Birth of Venus by Sandro Botticelli">
+                        <div class="collection-media">
+                            <img src="Assets/venus.jpg" alt="The Birth of Venus by Sandro Botticelli" loading="lazy">
+                        </div>
+                        <figcaption class="collection-meta">
+                            <h3 class="collection-title">The Birth of Venus</h3>
+                            <p class="collection-subtitle">Sandro Botticelli &middot; 1484&ndash;1486</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="collection-item" data-index="2" tabindex="0" role="button" aria-label="View Water Lilies by Claude Monet">
+                        <div class="collection-media">
+                            <img src="Assets/lilies.jpg" alt="Water Lilies by Claude Monet" loading="lazy">
+                        </div>
+                        <figcaption class="collection-meta">
+                            <h3 class="collection-title">Water Lilies</h3>
+                            <p class="collection-subtitle">Claude Monet &middot; 1919</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="collection-item" data-index="3" tabindex="0" role="button" aria-label="View Guernica by Pablo Picasso">
+                        <div class="collection-media">
+                            <img src="Assets/Guernica de Pablo Picasso.jpg" alt="Guernica by Pablo Picasso" loading="lazy">
+                        </div>
+                        <figcaption class="collection-meta">
+                            <h3 class="collection-title">Guernica</h3>
+                            <p class="collection-subtitle">Pablo Picasso &middot; 1937</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="collection-item" data-index="4" tabindex="0" role="button" aria-label="View Girl with a Pearl Earring by Johannes Vermeer">
+                        <div class="collection-media">
+                            <img src="Assets/monalisa.jpg" alt="Girl with a Pearl Earring by Johannes Vermeer" loading="lazy">
+                        </div>
+                        <figcaption class="collection-meta">
+                            <h3 class="collection-title">Girl with a Pearl Earring</h3>
+                            <p class="collection-subtitle">Johannes Vermeer &middot; 1665</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="collection-item" data-index="5" tabindex="0" role="button" aria-label="View The Last Supper by Leonardo da Vinci">
+                        <div class="collection-media">
+                            <img src="Assets/last-supper.jpg" alt="The Last Supper by Leonardo da Vinci" loading="lazy">
+                        </div>
+                        <figcaption class="collection-meta">
+                            <h3 class="collection-title">The Last Supper</h3>
+                            <p class="collection-subtitle">Leonardo da Vinci &middot; 1495&ndash;1498</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="collection-item" data-index="6" tabindex="0" role="button" aria-label="View Impression, Sunrise by Claude Monet">
+                        <div class="collection-media">
+                            <img src="Assets/Impression.jpg" alt="Impression, Sunrise by Claude Monet" loading="lazy">
+                        </div>
+                        <figcaption class="collection-meta">
+                            <h3 class="collection-title">Impression, Sunrise</h3>
+                            <p class="collection-subtitle">Claude Monet &middot; 1872</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="collection-item" data-index="7" tabindex="0" role="button" aria-label="View Composition VIII by Wassily Kandinsky">
+                        <div class="collection-media">
+                            <img src="Assets/Wassily Kandinsky, Composition VIII (1923), oil on canvas, Guggenheim Museum.jpg" alt="Composition VIII by Wassily Kandinsky" loading="lazy">
+                        </div>
+                        <figcaption class="collection-meta">
+                            <h3 class="collection-title">Composition VIII</h3>
+                            <p class="collection-subtitle">Wassily Kandinsky &middot; 1923</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="collection-item" data-index="8" tabindex="0" role="button" aria-label="View The Scream by Edvard Munch">
+                        <div class="collection-media">
+                            <img src="Assets/scream.jpg" alt="The Scream by Edvard Munch" loading="lazy">
+                        </div>
+                        <figcaption class="collection-meta">
+                            <h3 class="collection-title">The Scream</h3>
+                            <p class="collection-subtitle">Edvard Munch &middot; 1893</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="collection-item" data-index="9" tabindex="0" role="button" aria-label="View The Creation of Adam by Michelangelo">
+                        <div class="collection-media">
+                            <img src="Assets/adam.jpg" alt="The Creation of Adam by Michelangelo" loading="lazy">
+                        </div>
+                        <figcaption class="collection-meta">
+                            <h3 class="collection-title">The Creation of Adam</h3>
+                            <p class="collection-subtitle">Michelangelo &middot; 1508&ndash;1512</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="collection-item" data-index="10" tabindex="0" role="button" aria-label="View Dance at Le Moulin de la Galette by Pierre-Auguste Renoir">
+                        <div class="collection-media">
+                            <img src="Assets/Dansa al Moulin de la Galette.jpg" alt="Dance at Le Moulin de la Galette by Pierre-Auguste Renoir" loading="lazy">
+                        </div>
+                        <figcaption class="collection-meta">
+                            <h3 class="collection-title">Dance at Le Moulin de la Galette</h3>
+                            <p class="collection-subtitle">Pierre-Auguste Renoir &middot; 1876</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="collection-item" data-index="11" tabindex="0" role="button" aria-label="View Autumn Rhythm by Jackson Pollock">
+                        <div class="collection-media">
+                            <img src="Assets/Autumn Rhythm (Number 30), Jackson Pollack.jpg" alt="Autumn Rhythm by Jackson Pollock" loading="lazy">
+                        </div>
+                        <figcaption class="collection-meta">
+                            <h3 class="collection-title">Autumn Rhythm</h3>
+                            <p class="collection-subtitle">Jackson Pollock &middot; 1950</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="collection-item" data-index="12" tabindex="0" role="button" aria-label="View The Calling of Saint Matthew by Caravaggio">
+                        <div class="collection-media">
+                            <img src="Assets/The Calling of Saint Matthew - Michelangelo Merisi da Caravaggio.jpg" alt="The Calling of Saint Matthew by Caravaggio" loading="lazy">
+                        </div>
+                        <figcaption class="collection-meta">
+                            <h3 class="collection-title">The Calling of Saint Matthew</h3>
+                            <p class="collection-subtitle">Caravaggio &middot; 1599&ndash;1600</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="collection-item" data-index="13" tabindex="0" role="button" aria-label="View The Night Watch by Rembrandt">
+                        <div class="collection-media">
+                            <img src="Assets/25 Most Famous Paintings of all Time.jpg" alt="The Night Watch by Rembrandt" loading="lazy">
+                        </div>
+                        <figcaption class="collection-meta">
+                            <h3 class="collection-title">The Night Watch</h3>
+                            <p class="collection-subtitle">Rembrandt &middot; 1642</p>
+                        </figcaption>
+                    </figure>
+                </div>
+
+                <div class="collection-actions">
+                    <button type="button" class="collection-btn" id="explore-gallery-btn">Explore Gallery</button>
+                </div>
+            </div>
+        </section>
+
+        <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+            <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close artwork viewer">&times;</button>
+            <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous artwork">&#8592;</button>
+            <div class="lightbox-content">
+                <img class="lightbox-image" id="lightbox-image" src="" alt="">
+                <div class="lightbox-caption">
+                    <h3 class="lightbox-title" id="lightbox-title"></h3>
+                    <p class="lightbox-subtitle" id="lightbox-subtitle"></p>
+                </div>
+            </div>
+            <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next artwork">&#8594;</button>
+        </div>
+
+    </main>
+
+    <footer class="footer-container">
+        <div class="footer-inner">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <h2 class="footer-logo" aria-label="The Artheum">
+                        <span>THE</span>
+                        <span>ARTHEUM</span>
+                    </h2>
+                    <p class="footer-tagline">Virtual Art &amp; History Museum</p>
+                    <p class="footer-description">
+                        A virtual museum celebrating timeless masterpieces, artistic creativity, and the history of art.
+                    </p>
+                </div>
+
+                <div class="footer-columns">
+                    <div class="footer-links">
+                        <h3>Links</h3>
+                        <ul>
+                            <li><a href="#">Home</a></li>
+                            <li><a href="#featured">Featured</a></li>
+                            <li><a href="#collection">Collection</a></li>
+                            <li><a href="#movements">Movements</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-discover">
+                        <h3>Information</h3>
+                        <ul>
+                            <li><a href="#about">About</a></li>
+                            <li><a href="#collection">Artists</a></li>
+                            <li><a href="#featured">Exhibitions</a></li>
+                            <li><a href="#about">Visit</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-social">
+                        <h3>Social</h3>
+                        <ul>
+                            <li><a href="#">Instagram</a></li>
+                            <li><a href="#">Twitter</a></li>
+                            <li><a href="#">Facebook</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 The Artheum. All Rights Reserved.</p>
+                <a href="#" class="footer-top-link">Back to Top &uarr;</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (() => {
+            const carousel = document.querySelector(".carousel");
+            const cards = Array.from(document.querySelectorAll(".carousel .card"));
+            if (!carousel || cards.length === 0) return;
+
+            const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+            const maxAngle = 0.68;
+            let offset = 0;
+            let lastTime = 0;
+            let metrics = null;
+
+            function computeMetrics() {
+                const w = carousel.clientWidth || window.innerWidth;
+                const vh = window.innerHeight || 800;
+
+                let cardW, gap, radius, perspective;
+                if (w >= 1024) {
+                    cardW = Math.min(Math.max(w * 0.23, 270), 430);
+                    gap = Math.max(w * 0.018, 22);
+                    radius = w * 1.02;
+                    perspective = Math.max(950, w * 0.85);
+                } else if (w >= 640) {
+                    cardW = Math.max(w * 0.32, 230);
+                    gap = 18;
+                    radius = w * 1.1;
+                    perspective = Math.max(760, w * 0.9);
+                } else {
+                    cardW = Math.min(w * 0.66, 280);
+                    gap = 14;
+                    radius = w * 1.35;
+                    perspective = 700;
+                }
+
+                const cardH = Math.min(cardW * 1.14, Math.max(250, vh * 0.46));
+                const step = cardW + gap;
+                const total = cards.length * step;
+                const maxVisibleArc = radius * maxAngle;
+                const zShift = radius * (1 - Math.cos(maxAngle));
+
+                carousel.style.setProperty("--card-w", `${cardW}px`);
+                carousel.style.setProperty("--card-h", `${cardH}px`);
+                carousel.style.setProperty("--carousel-perspective", `${perspective}px`);
+                carousel.style.height = `${Math.round(cardH * 1.05)}px`;
+
+                metrics = { step, total, radius, maxVisibleArc, zShift };
+            }
+
+            function render() {
+                if (!metrics) computeMetrics();
+                const { step, total, radius, maxVisibleArc, zShift } = metrics;
+
+                for (let i = 0; i < cards.length; i++) {
+                    let s = ((i * step - offset) % total + total) % total;
+                    if (s > total / 2) s -= total;
+
+                    const card = cards[i];
+                    if (Math.abs(s) > maxVisibleArc) {
+                        card.style.opacity = "0";
+                        card.style.pointerEvents = "none";
+                        continue;
+                    }
+
+                    const alpha = s / radius;
+                    const x = radius * Math.sin(alpha);
+                    const z = radius * (1 - Math.cos(alpha)) - zShift;
+                    const deg = (-alpha * 180) / Math.PI;
+
+                    card.style.opacity = "1";
+                    card.style.pointerEvents = "auto";
+                    card.style.zIndex = String(Math.round(z + zShift));
+                    card.style.transform = `translate3d(calc(-50% + ${x.toFixed(2)}px), -50%, ${z.toFixed(2)}px) rotateY(${deg.toFixed(2)}deg)`;
+                }
+            }
+
+            function tick(now) {
+                if (!lastTime) lastTime = now;
+                const dt = Math.min((now - lastTime) / 1000, 0.05);
+                lastTime = now;
+
+                if (!reduceMotion.matches && metrics) {
+                    offset = (offset + 52 * dt) % metrics.total;
+                    render();
+                }
+                requestAnimationFrame(tick);
+            }
+
+            window.addEventListener("resize", () => {
+                computeMetrics();
+                render();
+            });
+
+            computeMetrics();
+            render();
+            requestAnimationFrame(tick);
+        })();
+
+        (() => {
+            const lightbox = document.getElementById("lightbox");
+            const lightboxImg = document.getElementById("lightbox-image");
+            const lightboxTitle = document.getElementById("lightbox-title");
+            const lightboxSubtitle = document.getElementById("lightbox-subtitle");
+            const closeBtn = document.getElementById("lightbox-close");
+            const prevBtn = document.getElementById("lightbox-prev");
+            const nextBtn = document.getElementById("lightbox-next");
+            const openHeaderBtn = document.getElementById("open-gallery-btn");
+            const openBottomBtn = document.getElementById("explore-gallery-btn");
+            const items = Array.from(document.querySelectorAll(".collection-item[data-index]"));
+
+            if (!lightbox || items.length === 0) return;
+
+            let currentIndex = 0;
+
+            function showItem(index) {
+                currentIndex = (index + items.length) % items.length;
+                const item = items[currentIndex];
+                const img = item.querySelector("img");
+                const title = item.querySelector(".collection-title");
+                const subtitle = item.querySelector(".collection-subtitle");
+
+                lightboxImg.src = img.getAttribute("src");
+                lightboxImg.alt = img.getAttribute("alt") || "";
+                lightboxTitle.textContent = title ? title.textContent : "";
+                lightboxSubtitle.textContent = subtitle ? subtitle.textContent : "";
+            }
+
+            function openLightbox(index) {
+                showItem(index);
+                lightbox.hidden = false;
+                document.body.style.overflow = "hidden";
+                closeBtn.focus();
+            }
+
+            function closeLightbox() {
+                lightbox.hidden = true;
+                document.body.style.overflow = "";
+            }
+
+            items.forEach((item, index) => {
+                item.addEventListener("click", () => openLightbox(index));
+                item.addEventListener("keydown", (event) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                        event.preventDefault();
+                        openLightbox(index);
+                    }
+                });
+            });
+
+            if (openHeaderBtn) openHeaderBtn.addEventListener("click", () => openLightbox(0));
+            if (openBottomBtn) openBottomBtn.addEventListener("click", () => openLightbox(0));
+            closeBtn.addEventListener("click", closeLightbox);
+            prevBtn.addEventListener("click", () => showItem(currentIndex - 1));
+            nextBtn.addEventListener("click", () => showItem(currentIndex + 1));
+
+            lightbox.addEventListener("click", (event) => {
+                if (event.target === lightbox) closeLightbox();
+            });
+
+            document.addEventListener("keydown", (event) => {
+                if (lightbox.hidden) return;
+                if (event.key === "Escape") closeLightbox();
+                if (event.key === "ArrowLeft") showItem(currentIndex - 1);
+                if (event.key === "ArrowRight") showItem(currentIndex + 1);
+            });
+        })();
+    </script>
+</body>
+</html>
