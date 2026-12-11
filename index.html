@@ -8,6 +8,10 @@
     <link rel="shortcut icon" href="Assets/artheum.png" type="image/x-icon">
 </head>
 <body>
+    <div class="scroll-progress" aria-hidden="true">
+        <span class="scroll-progress-bar"></span>
+    </div>
+
     <header class="header">
         <nav class="navigation" aria-label="Main navigation">
             <ul>
@@ -81,13 +85,17 @@
 
         <section id="about" class="About" aria-labelledby="about-title">
             <div class="About-content">
-                <h2 id="about-title" class="About-title">Welcome To<br>The Artheum<br>Virtual Museum</h2>
+                <h2 id="about-title" class="About-title">
+                    <span class="reveal-line"><span>Welcome To</span></span>
+                    <span class="reveal-line"><span>The Artheum</span></span>
+                    <span class="reveal-line"><span>Virtual Museum</span></span>
+                </h2>
                 <p class="About-description">
                     The Artheum is a virtual museum that showcases a curated collection of artworks from various art movements and periods. Our mission is to provide an accessible platform for art enthusiasts to explore and appreciate the beauty and history of art.
                 </p>
             </div>
             <div class="About-media">
-                <img src="Assets/about-museum.jpg" alt="Classical paintings and marble sculpture inside a museum gallery">
+                <img src="Assets/about-museum-bright.jpg" alt="Classical paintings and marble sculpture inside a museum gallery">
             </div>
         </section>
 
@@ -332,6 +340,16 @@
             let offset = 0;
             let lastTime = 0;
             let metrics = null;
+            let scrollMomentum = 0;
+            let lastScrollY = window.scrollY;
+
+            window.addEventListener("scroll", () => {
+                if (reduceMotion.matches) return;
+                const currentY = window.scrollY;
+                const delta = currentY - lastScrollY;
+                lastScrollY = currentY;
+                scrollMomentum = Math.max(-420, Math.min(420, scrollMomentum + delta * 1.45));
+            }, { passive: true });
 
             function computeMetrics() {
                 const w = carousel.clientWidth || window.innerWidth;
@@ -402,7 +420,9 @@
                 lastTime = now;
 
                 if (!reduceMotion.matches && metrics) {
-                    offset = (offset + 52 * dt) % metrics.total;
+                    scrollMomentum *= Math.pow(0.06, dt);
+                    if (Math.abs(scrollMomentum) < 0.2) scrollMomentum = 0;
+                    offset = ((offset + (52 + scrollMomentum) * dt) % metrics.total + metrics.total) % metrics.total;
                     render();
                 }
                 requestAnimationFrame(tick);
@@ -485,6 +505,138 @@
                 if (event.key === "ArrowLeft") showItem(currentIndex - 1);
                 if (event.key === "ArrowRight") showItem(currentIndex + 1);
             });
+        })();
+
+        (() => {
+            const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+            if (reduceMotion.matches) return;
+
+            document.documentElement.classList.add("has-scroll-fx");
+
+            const progressBar = document.querySelector(".scroll-progress-bar");
+            const heroSection = document.getElementById("featured");
+            const movementsSection = document.getElementById("movements");
+            const movementCards = Array.from(document.querySelectorAll(".artwork-category"));
+            const aboutSection = document.getElementById("about");
+            const collectionHeader = document.querySelector(".collection-header");
+            const collectionIntro = document.querySelector(".collection-intro");
+            const collectionItems = Array.from(document.querySelectorAll(".collection-item"));
+            const collectionActions = document.querySelector(".collection-actions");
+            const footer = document.querySelector(".footer-container");
+
+            movementCards.forEach((card, index) => {
+                card.style.setProperty("--stagger", String(index));
+            });
+
+            const revealTargets = [
+                ...movementCards,
+                aboutSection,
+                collectionHeader,
+                collectionIntro,
+                ...collectionItems,
+                collectionActions,
+                footer
+            ].filter(Boolean);
+
+            const observer = new IntersectionObserver((entries) => {
+                let collectionBatch = 0;
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    const el = entry.target;
+                    if (el.classList.contains("collection-item")) {
+                        el.style.setProperty("--batch-delay", String(collectionBatch % 4));
+                        collectionBatch += 1;
+                    }
+                    el.classList.add("is-inview");
+                    observer.unobserve(el);
+                });
+            }, {
+                threshold: 0.06,
+                rootMargin: "0px 0px -4% 0px"
+            });
+
+            revealTargets.forEach((el) => observer.observe(el));
+
+            let currentScrollY = window.scrollY;
+            let smoothedY = currentScrollY;
+            let smoothedVel = 0;
+            let rafId = 0;
+
+            function clamp(val, min, max) {
+                return Math.min(max, Math.max(min, val));
+            }
+
+            function updateScrollChoreography() {
+                currentScrollY = window.scrollY;
+                const diff = currentScrollY - smoothedY;
+                smoothedY += diff * 0.14;
+
+                const rawVel = clamp(diff * 0.25, -18, 18);
+                smoothedVel += (rawVel - smoothedVel) * 0.18;
+
+                const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+                const totalProgress = clamp(smoothedY / maxScroll, 0, 1);
+                if (progressBar) {
+                    progressBar.style.transform = `scaleX(${totalProgress.toFixed(4)})`;
+                }
+
+                const vh = window.innerHeight || 800;
+
+                if (heroSection) {
+                    const heroRect = heroSection.getBoundingClientRect();
+                    const heroProgress = clamp(-heroRect.top / Math.max(heroRect.height * 0.85, 1), 0, 1);
+                    heroSection.style.setProperty("--hero-p", heroProgress.toFixed(4));
+                }
+
+                if (movementsSection && movementCards.length > 0) {
+                    if (window.innerWidth > 900) {
+                        const rect = movementsSection.getBoundingClientRect();
+                        const centerOffset = clamp((vh * 0.5 - (rect.top + rect.height * 0.5)) / vh, -1, 1);
+                        const factors = [-22, 18, -22];
+                        movementCards.forEach((card, i) => {
+                            const shift = centerOffset * (factors[i] || 0);
+                            card.style.setProperty("--col-y", `${shift.toFixed(2)}px`);
+                        });
+                    } else {
+                        movementCards.forEach((card) => card.style.setProperty("--col-y", "0px"));
+                    }
+                }
+
+                if (aboutSection) {
+                    const rect = aboutSection.getBoundingClientRect();
+                    const aboutProgress = clamp((vh - rect.top) / (vh + rect.height), 0, 1);
+                    aboutSection.style.setProperty("--about-p", aboutProgress.toFixed(4));
+                }
+
+                const skew = clamp(smoothedVel * -0.09, -1.35, 1.35);
+                const drift = clamp(smoothedVel * 0.85, -14, 14);
+                collectionItems.forEach((item, index) => {
+                    if (!item.classList.contains("is-inview")) return;
+                    const direction = index % 2 === 0 ? 1 : -0.65;
+                    item.style.setProperty("--scroll-skew", `${skew.toFixed(3)}deg`);
+                    item.style.setProperty("--scroll-shift", `${(drift * direction).toFixed(2)}px`);
+                });
+
+                if (Math.abs(diff) > 0.1 || Math.abs(smoothedVel) > 0.02) {
+                    rafId = requestAnimationFrame(updateScrollChoreography);
+                } else {
+                    collectionItems.forEach((item) => {
+                        item.style.setProperty("--scroll-skew", "0deg");
+                        item.style.setProperty("--scroll-shift", "0px");
+                    });
+                    rafId = 0;
+                }
+            }
+
+            function kickLoop() {
+                if (!rafId) {
+                    rafId = requestAnimationFrame(updateScrollChoreography);
+                }
+            }
+
+            window.addEventListener("scroll", kickLoop, { passive: true });
+            window.addEventListener("resize", kickLoop, { passive: true });
+            updateScrollChoreography();
         })();
     </script>
 </body>
