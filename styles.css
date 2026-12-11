@@ -26,6 +26,28 @@ body {
     transition: background-color 0.8s ease;
 }
 
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    z-index: 10001;
+    pointer-events: none;
+    background: rgb(255 255 255 / 6%);
+}
+
+.scroll-progress-bar {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #8e7843 0%, #D2CF9A 55%, #f5f0dc 100%);
+    transform-origin: left center;
+    transform: scaleX(0);
+    box-shadow: 0 0 12px rgb(210 207 154 / 55%);
+    will-change: transform;
+}
+
 .header {
     width: fit-content;
     max-width: calc(100% - 2rem);
@@ -75,6 +97,7 @@ body {
     padding: clamp(2rem, 5vh, 3.5rem) 0 clamp(3rem, 7vh, 5rem);
     text-align: center;
     overflow-x: clip;
+    --hero-p: 0;
 }
 
 .carousel-title {
@@ -83,6 +106,10 @@ body {
     font-family: "Playfair Display", serif;
     font-size: clamp(3rem, 7vw, 6rem);
     line-height: 1.1;
+    transform: translate3d(0, calc(var(--hero-p, 0) * -42px), 0) scale(calc(1 - var(--hero-p, 0) * 0.08));
+    letter-spacing: calc(var(--hero-p, 0) * 0.08em);
+    opacity: calc(1 - var(--hero-p, 0) * 0.85);
+    will-change: transform, opacity, letter-spacing;
 }
 
 .carousel-subtitle {
@@ -98,6 +125,9 @@ body {
     position: relative;
     perspective: var(--carousel-perspective, 1200px);
     perspective-origin: 50% 50%;
+    transform: translate3d(0, calc(var(--hero-p, 0) * 34px), 0) scale(calc(1 - var(--hero-p, 0) * 0.09));
+    opacity: calc(1 - var(--hero-p, 0) * 0.75);
+    will-change: transform, opacity;
 }
 
 .card {
@@ -260,6 +290,7 @@ body {
     height: 100%;
     object-fit: cover;
     object-position: center;
+    filter: brightness(1.06) contrast(1.02);
 }
 
 .collection-section {
@@ -684,6 +715,360 @@ body {
 
 .footer-top-link:hover {
     color: #D2CF9A;
+}
+
+
+
+.reveal-line {
+    display: block;
+    overflow: hidden;
+}
+
+.reveal-line > span {
+    display: inline-block;
+}
+
+/* Scroll Choreography */
+.has-scroll-fx .artwork-category {
+    transform: translate3d(0, var(--col-y, 0px), 0);
+    will-change: transform;
+}
+
+.has-scroll-fx .artwork-category-title {
+    position: relative;
+    border-bottom-color: transparent;
+}
+
+.has-scroll-fx .artwork-category-title::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #D2CF9A, #b79c5b);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--stagger, 0) * 140ms);
+}
+
+.has-scroll-fx .artwork-category.is-inview .artwork-category-title::after {
+    transform: scaleX(1);
+}
+
+.has-scroll-fx .artwork-category-title span {
+    display: inline-block;
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+    transition: opacity 0.7s ease calc(var(--stagger, 0) * 140ms + 80ms), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--stagger, 0) * 140ms + 80ms);
+}
+
+.has-scroll-fx .artwork-category.is-inview .artwork-category-title span {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+.has-scroll-fx .artwork-category-image {
+    clip-path: inset(100% 0 0 0 round 4px);
+    transform: scale(1.14);
+    filter: brightness(0.75) saturate(0.85);
+    transition: clip-path 1.05s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--stagger, 0) * 140ms + 140ms), transform 1.25s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--stagger, 0) * 140ms + 140ms), filter 1.1s ease calc(var(--stagger, 0) * 140ms + 140ms);
+}
+
+.has-scroll-fx .artwork-category.is-inview .artwork-category-image {
+    clip-path: inset(0 0 0 0 round 4px);
+    transform: scale(1);
+    filter: brightness(1) saturate(1);
+}
+
+.has-scroll-fx .artwork-details li {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    transition: opacity 0.65s ease calc(var(--stagger, 0) * 140ms + 360ms), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--stagger, 0) * 140ms + 360ms);
+}
+
+.has-scroll-fx .artwork-details li:nth-child(2) {
+    transition-delay: calc(var(--stagger, 0) * 140ms + 460ms);
+}
+
+.has-scroll-fx .artwork-category.is-inview .artwork-details li {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+.has-scroll-fx .About-title .reveal-line > span {
+    opacity: 0;
+    transform: translate3d(0, 115%, 0) rotate(1.5deg);
+    transform-origin: left bottom;
+    transition: opacity 0.7s ease, transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.has-scroll-fx .About-title .reveal-line:nth-child(2) > span {
+    transition-delay: 110ms;
+}
+
+.has-scroll-fx .About-title .reveal-line:nth-child(3) > span {
+    transition-delay: 220ms;
+}
+
+.has-scroll-fx .About.is-inview .About-title .reveal-line > span {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+}
+
+.has-scroll-fx .About-description {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+    filter: blur(4px);
+    transition: opacity 0.9s ease 300ms, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 300ms, filter 0.9s ease 300ms;
+}
+
+.has-scroll-fx .About.is-inview .About-description {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+}
+
+.has-scroll-fx .About-media {
+    clip-path: inset(0 0 0 100%);
+    transition: clip-path 1.15s cubic-bezier(0.77, 0, 0.175, 1) 120ms;
+}
+
+.has-scroll-fx .About.is-inview .About-media {
+    clip-path: inset(0 0 0 0);
+}
+
+.has-scroll-fx .About-media img {
+    transform: translate3d(0, calc((var(--about-p, 0.5) - 0.5) * -56px), 0) scale(calc(1.14 - var(--about-p, 0.5) * 0.05));
+    will-change: transform;
+}
+
+.has-scroll-fx .collection-header {
+    position: relative;
+    border-bottom-color: transparent;
+}
+
+.has-scroll-fx .collection-header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1.5px;
+    background-color: #222222;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.has-scroll-fx .collection-header.is-inview::after {
+    transform: scaleX(1);
+}
+
+.has-scroll-fx .collection-heading,
+.has-scroll-fx .collection-view-all,
+.has-scroll-fx .collection-intro {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+    transition: opacity 0.75s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.has-scroll-fx .collection-view-all {
+    transition-delay: 110ms;
+}
+
+.has-scroll-fx .collection-intro {
+    transition-delay: 180ms;
+}
+
+.has-scroll-fx .collection-header.is-inview .collection-heading,
+.has-scroll-fx .collection-header.is-inview .collection-view-all,
+.has-scroll-fx .collection-intro.is-inview {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+.has-scroll-fx .collection-item {
+    transform: translate3d(0, var(--scroll-shift, 0px), 0) skewY(var(--scroll-skew, 0deg));
+    will-change: transform;
+}
+
+.has-scroll-fx .collection-media {
+    position: relative;
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 0.95s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--batch-delay, 0) * 85ms);
+}
+
+.has-scroll-fx .collection-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(115deg, transparent 20%, rgb(255 247 224 / 38%) 50%, transparent 80%);
+    transform: translateX(-130%);
+}
+
+.has-scroll-fx .collection-item.is-inview .collection-media {
+    clip-path: inset(0 0 0 0);
+}
+
+.has-scroll-fx .collection-item.is-inview .collection-media::after {
+    animation: gallerySpotlightSweep 1.15s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--batch-delay, 0) * 85ms + 180ms) forwards;
+}
+
+.has-scroll-fx .collection-media img {
+    transform: scale(1.16);
+    transition: transform 1.15s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--batch-delay, 0) * 85ms), filter 0.35s ease;
+}
+
+.has-scroll-fx .collection-item.is-inview .collection-media img {
+    transform: scale(1);
+}
+
+.has-scroll-fx .collection-item.is-inview:hover .collection-media img {
+    transform: scale(1.03);
+    transition-duration: 0.45s, 0.35s;
+    transition-delay: 0ms;
+}
+
+.has-scroll-fx .collection-meta {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+    transition: opacity 0.65s ease calc(var(--batch-delay, 0) * 85ms + 240ms), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--batch-delay, 0) * 85ms + 240ms);
+}
+
+.has-scroll-fx .collection-item.is-inview .collection-meta {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+.has-scroll-fx .collection-actions {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.95);
+    transition: opacity 0.75s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.has-scroll-fx .collection-actions.is-inview {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+.has-scroll-fx .footer-logo span {
+    display: inline-block;
+    opacity: 0;
+    transform: translate3d(0, 32px, 0);
+    transition: opacity 0.75s ease, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.has-scroll-fx .footer-logo span:nth-child(2) {
+    transition-delay: 110ms;
+}
+
+.has-scroll-fx .footer-tagline,
+.has-scroll-fx .footer-description,
+.has-scroll-fx .footer-columns > div {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+    transition: opacity 0.75s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.has-scroll-fx .footer-tagline { transition-delay: 180ms; }
+.has-scroll-fx .footer-description { transition-delay: 250ms; }
+.has-scroll-fx .footer-columns > div:nth-child(1) { transition-delay: 120ms; }
+.has-scroll-fx .footer-columns > div:nth-child(2) { transition-delay: 220ms; }
+.has-scroll-fx .footer-columns > div:nth-child(3) { transition-delay: 320ms; }
+
+.has-scroll-fx .footer-container.is-inview .footer-logo span,
+.has-scroll-fx .footer-container.is-inview .footer-tagline,
+.has-scroll-fx .footer-container.is-inview .footer-description,
+.has-scroll-fx .footer-container.is-inview .footer-columns > div {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+.has-scroll-fx .footer-bottom {
+    position: relative;
+    border-top-color: transparent;
+    opacity: 0;
+    transition: opacity 0.8s ease 360ms;
+}
+
+.has-scroll-fx .footer-bottom::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 1px;
+    background-color: #2a2923;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1) 280ms;
+}
+
+.has-scroll-fx .footer-container.is-inview .footer-bottom {
+    opacity: 1;
+}
+
+.has-scroll-fx .footer-container.is-inview .footer-bottom::before {
+    transform: scaleX(1);
+}
+
+@keyframes gallerySpotlightSweep {
+    0% {
+        transform: translateX(-130%);
+        opacity: 0.9;
+    }
+    100% {
+        transform: translateX(130%);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .scroll-progress {
+        display: none;
+    }
+
+    .carousel-title,
+    .carousel,
+    .has-scroll-fx .artwork-category,
+    .has-scroll-fx .artwork-category-title::after,
+    .has-scroll-fx .artwork-category-title span,
+    .has-scroll-fx .artwork-category-image,
+    .has-scroll-fx .artwork-details li,
+    .has-scroll-fx .About-title .reveal-line > span,
+    .has-scroll-fx .About-description,
+    .has-scroll-fx .About-media,
+    .has-scroll-fx .About-media img,
+    .has-scroll-fx .collection-header::after,
+    .has-scroll-fx .collection-heading,
+    .has-scroll-fx .collection-view-all,
+    .has-scroll-fx .collection-intro,
+    .has-scroll-fx .collection-item,
+    .has-scroll-fx .collection-media,
+    .has-scroll-fx .collection-media::after,
+    .has-scroll-fx .collection-media img,
+    .has-scroll-fx .collection-meta,
+    .has-scroll-fx .collection-actions,
+    .has-scroll-fx .footer-logo span,
+    .has-scroll-fx .footer-tagline,
+    .has-scroll-fx .footer-description,
+    .has-scroll-fx .footer-columns > div,
+    .has-scroll-fx .footer-bottom,
+    .has-scroll-fx .footer-bottom::before {
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+        filter: none !important;
+        transition: none !important;
+        animation: none !important;
+        letter-spacing: normal !important;
+    }
 }
 
 
